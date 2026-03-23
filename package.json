@@ -1,0 +1,23 @@
+{
+  "name": "dbms-new",
+  "version": "1.0.0",
+  "description": "Hierarchical geographic dashboard with an Express + SQLite backend and a vanilla SPA frontend.",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node --watch backend/server.js"
+  },
+  "keywords": [
+    "geography",
+    "sqlite",
+    "express",
+    "spa",
+    "dashboard"
+  ],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}

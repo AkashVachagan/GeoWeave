@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GeoWeave Dashboard</title>
+    <meta
+      name="description"
+      content="A production-style dashboard for exploring normalized geographic hierarchy data with drill-down routing, maps, charts, and dynamic aggregation."
+    />
+    <meta name="theme-color" content="#eef3f8" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"
+      defer
+    ></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      defer
+    ></script>
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar">
+        <div class="brand-block">
+          <div class="brand-badge">GW</div>
+          <div>
+            <p class="eyebrow">Normalized Geography</p>
+            <h1>GeoWeave</h1>
+          </div>
+        </div>
+
+        <p class="sidebar-copy">
+          Explore a continent-to-ward hierarchy with frontend-derived population
+          rollups, live map context, and deep drill-down navigation.
+        </p>
+
+        <nav class="sidebar-nav" aria-label="Primary">
+          <button class="nav-link" data-nav-target="/continents">Continents</button>
+          <button class="nav-link" data-nav-target="/countries">Countries</button>
+          <button class="nav-link" data-nav-target="/states">States</button>
+          <button class="nav-link" data-nav-target="/districts">Districts</button>
+          <button class="nav-link" data-nav-target="/cities">Cities</button>
+          <button class="nav-link" data-nav-target="/municipalities">Municipalities</button>
+          <button class="nav-link" data-nav-target="/wards">Wards</button>
+        </nav>
+
+        <section class="sidebar-section">
+          <div class="section-heading">
+            <span>Global Search</span>
+            <span class="hint">/</span>
+          </div>
+          <label class="search-shell">
+            <span class="visually-hidden">Search cities and countries</span>
+            <input
+              id="globalSearch"
+              type="search"
+              placeholder="Search cities or countries"
+              autocomplete="off"
+            />
+          </label>
+          <div id="searchSuggestions" class="search-suggestions"></div>
+        </section>
+
+        <section class="sidebar-section">
+          <div class="schema-card">
+            <div class="section-heading">
+              <span>Normalization Note</span>
+            </div>
+            <p>
+              Population is stored only for <strong>cities</strong> and
+              <strong>wards</strong>. Higher-level totals are aggregated live in
+              the frontend to preserve a normalized schema.
+            </p>
+          </div>
+        </section>
+
+        <section class="sidebar-section tree-section">
+          <div class="section-heading">
+            <span>Hierarchy Tree</span>
+            <span class="hint">Lazy</span>
+          </div>
+          <div id="treeView" class="tree-root"></div>
+        </section>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <button id="sidebarToggle" class="secondary-button mobile-only">
+            Menu
+          </button>
+          <div>
+            <p class="eyebrow">Interactive Drill-Down Explorer</p>
+            <h2 id="topbarTitle">Hierarchical Geographic Dashboard</h2>
+          </div>
+          <div class="topbar-hints">
+            <span>/ to search</span>
+            <span>Alt + Left for back</span>
+            <span>Arrow keys for cards</span>
+          </div>
+        </header>
+
+        <section id="app" class="app-content" aria-live="polite"></section>
+      </main>
+    </div>
+  </body>
+</html>
